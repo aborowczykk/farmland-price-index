@@ -1,0 +1,12 @@
+column,description
+rank,"Position by eur_per_hectare, 1 = dearest of the 37 countries"
+country,"Country name, English"
+eur_per_hectare,"The published value converted to euros per hectare, rounded"
+usd_per_acre,"The same value in US dollars per acre, rounded"
+published_value,"The figure exactly as the source publishes it, before any conversion"
+published_currency,ISO 4217 code of published_value
+published_unit,ha or ac - the unit published_value is expressed in
+basis,What the figure actually measures. Read this before comparing anything: the basis differs by country and moves the ranking more than the prices do
+year,"Reference year of the published figure, not the year of retrieval"
+source,The publishing body and series
+fx_date,ECB reference-rate date used for every conversion in the file
