@@ -6,8 +6,8 @@ converted to one currency and ranked.**
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22212365.svg)](https://doi.org/10.5281/zenodo.22212365)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
-Table of **22 December 2026** · 37 rows · UTF-8 CSV · CC BY 4.0 · last archived edition:
-**2026.2** (31 August 2026), see [what changed since](#changed-since-edition-20262)
+Table of **22 December 2026** · 37 rows · UTF-8 CSV · CC BY 4.0 · archived as edition
+**2026.3**, see [what is new in it](#new-in-edition-20263)
 
 | | |
 |---|---|
@@ -33,10 +33,10 @@ df <- read.csv(
 )
 ```
 
-The frozen edition 2026.2, if you need a figure that will not move under you:
+The frozen edition 2026.3, if you need a figure that will not move under you:
 
 ```python
-pd.read_csv("https://zenodo.org/api/records/22212366/files/farmland-price-index-2026.2.csv/content")
+pd.read_csv("https://zenodo.org/api/records/25543719/files/farmland-price-index-2026.3.csv/content")
 ```
 
 > **Do not load it from `furrow.land`.** Cloudflare's edge rejects the user agents
@@ -65,7 +65,7 @@ be comparable. Read the next section before quoting a rank.
 
 **1. The basis differs, and it matters more than the ranking.** Canada's series is farm land
 *and buildings*, so Canada sits higher than bare land would. New Zealand's is pastoral capital
-value *excluding the homestead*. Most of Europe is arable land only, which is dearer than the
+value *excluding the homestead*. Most of Europe is arable land only, which is more expensive than the
 all-grassland average in the same country. Japan's is medium-grade paddy in purely agricultural
 districts. A country is neither expensive nor cheap until you know which of these you are
 reading.
@@ -90,15 +90,15 @@ countries — about €10,706/ha — is the more useful summary statistic.
 Malta's figure is for 2023. Eurostat's news release of January 2026 gave €201,263 for 2024, but
 its database had no 2024 figure for Malta when it was checked on 29 November 2026.
 
-## Changed since edition 2026.2
+## New in edition 2026.3
 
-| Country | Edition 2026.2 | Now | Why |
+| Country | Edition 2026.2 | Edition 2026.3 | Why |
 |---|---|---|---|
 | Germany | €29,706/ha (2021) | €35,193/ha (2025) | Destatis published 2025 |
 | Japan | ¥10,440,000/ha (2024) | ¥10,310,000/ha (2025) | the 2025 survey |
 | Uruguay | $4,070/ha (first half of 2025) | $4,178/ha (all of 2025) | the full-year figure |
 
-The other 34 published figures are the same. Every conversion now uses the European Central Bank
+The other 34 published figures are the same. Every conversion uses the European Central Bank
 rates of 22 December 2026 instead of 28 August 2026. That moves the dollar column in almost every
 row and the euro column for countries that publish in another currency, so a few neighbours in the
 ranking swap places.
@@ -167,21 +167,22 @@ Attribution: **Furrow, https://furrow.land, CC BY 4.0.**
 
 ## Citation
 
-For a figure that changed since edition 2026.2, name this repository and the date of the table.
+Cite the edition for a figure that stays put. If the table here is newer than the edition, name
+this repository and the date of the table instead.
 
 ```
-Furrow (2026). Furrow Farmland Price Index 2026.2: agricultural land prices in
-37 countries. Zenodo. https://doi.org/10.5281/zenodo.22212366
+Furrow (2026). Furrow Farmland Price Index 2026.3: agricultural land prices in
+37 countries. Zenodo. https://doi.org/10.5281/zenodo.25543719
 ```
 
 ```bibtex
 @dataset{furrow_index_2026,
   author    = {Furrow},
-  title     = {Furrow Farmland Price Index 2026.2: agricultural land prices in 37 countries},
+  title     = {Furrow Farmland Price Index 2026.3: agricultural land prices in 37 countries},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.22212366},
-  url       = {https://doi.org/10.5281/zenodo.22212366}
+  doi       = {10.5281/zenodo.25543719},
+  url       = {https://doi.org/10.5281/zenodo.25543719}
 }
 ```
 

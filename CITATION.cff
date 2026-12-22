@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Furrow Farmland Price Index 2026.2: agricultural land prices in 37 countries"
+title: "Furrow Farmland Price Index 2026.3: agricultural land prices in 37 countries"
 message: "If you use this dataset, please cite it using the metadata from this file."
 type: dataset
 authors:
@@ -19,8 +19,8 @@ keywords:
   - agriculture
   - Eurostat
 license: CC-BY-4.0
-version: "2026.2"
-date-released: "2026-08-31"
+version: "2026.3"
+date-released: "2026-12-22"
 doi: 10.5281/zenodo.22212365
 url: "https://furrow.land/farmland-price-index"
 identifiers:
@@ -28,5 +28,5 @@ identifiers:
     value: 10.5281/zenodo.22212365
     description: "Concept DOI — always resolves to the newest edition."
   - type: doi
-    value: 10.5281/zenodo.22212366
-    description: "Version DOI — edition 2026.2, frozen. Cite this for a figure that stays put."
+    value: 10.5281/zenodo.25543719
+    description: "Version DOI — edition 2026.3, frozen. Cite this for a figure that stays put."
