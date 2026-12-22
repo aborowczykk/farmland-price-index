@@ -1,12 +1,13 @@
 # Farmland Price Index
 
-**What a hectare of agricultural land costs in 37 countries, from each government's own
-published statistics, converted to one currency and ranked.**
+**What a hectare of agricultural land costs in 37 countries, from published statistics,
+converted to one currency and ranked.**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22212365.svg)](https://doi.org/10.5281/zenodo.22212365)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
-Edition **2026.2** · 37 rows · UTF-8 CSV · CC BY 4.0
+Table of **22 December 2026** · 37 rows · UTF-8 CSV · CC BY 4.0 · last archived edition:
+**2026.2** (31 August 2026), see [what changed since](#changed-since-edition-20262)
 
 | | |
 |---|---|
@@ -32,7 +33,7 @@ df <- read.csv(
 )
 ```
 
-The frozen edition, if you need a figure that will not move under you:
+The frozen edition 2026.2, if you need a figure that will not move under you:
 
 ```python
 pd.read_csv("https://zenodo.org/api/records/22212366/files/farmland-price-index-2026.2.csv/content")
@@ -48,9 +49,13 @@ pd.read_csv("https://zenodo.org/api/records/22212366/files/farmland-price-index-
 
 ## What this is, and what it is not
 
-It is a **compilation**: one row per country, carrying the figure that country's own statistical
-office or land agency published, plus the basis, the year and the source for that figure. The
-compilation is the contribution — every individual number is public already.
+It is a **compilation**: one row per country, carrying a published figure plus the basis, the
+year and the source for that figure. The compilation is the contribution — every individual
+number is public already.
+
+For 33 of the 37 countries the publisher is a government body. The other four figures come from
+Belgium's notaries, Japan's National Chamber of Agriculture, the industry body Beef + Lamb New
+Zealand and, for Australia, Bendigo Bank.
 
 It is **not a harmonised series.** The figures are not strictly comparable. The basis and the
 year live in the data rather than in a footnote precisely so a reader can see how they fail to
@@ -81,6 +86,22 @@ that date looks cheaper here than it felt to a farmer there.
 Malta ranks first at roughly €268,649/ha. That is a real Eurostat figure, and it is also a
 316 km² island where farmland is development land in waiting. The **median** of the 37
 countries — about €10,706/ha — is the more useful summary statistic.
+
+Malta's figure is for 2023. Eurostat's news release of January 2026 gave €201,263 for 2024, but
+its database had no 2024 figure for Malta when it was checked on 29 November 2026.
+
+## Changed since edition 2026.2
+
+| Country | Edition 2026.2 | Now | Why |
+|---|---|---|---|
+| Germany | €29,706/ha (2021) | €35,193/ha (2025) | Destatis published 2025 |
+| Japan | ¥10,440,000/ha (2024) | ¥10,310,000/ha (2025) | the 2025 survey |
+| Uruguay | $4,070/ha (first half of 2025) | $4,178/ha (all of 2025) | the full-year figure |
+
+The other 34 published figures are the same. Every conversion now uses the European Central Bank
+rates of 22 December 2026 instead of 28 August 2026. That moves the dollar column in almost every
+row and the euro column for countries that publish in another currency, so a few neighbours in the
+ranking swap places.
 
 ---
 
@@ -133,18 +154,20 @@ Every row names its own source in the `source` column. The recurring ones:
 
 ## Updates
 
-The index is rebuilt as statistical offices report. Each rebuild is published as a new Zenodo
-version under the same concept DOI, so a citation to a specific version stays fixed while the
-concept DOI always resolves to the newest. This repository tracks the newest edition.
+The table is rebuilt as its sources report. `data/` holds the table as it stands on furrow.land.
+Editions are archived on Zenodo under one concept DOI, so a citation to a specific edition stays
+fixed while the concept DOI always resolves to the newest one.
 
 ## Licence
 
 CC BY 4.0 for this compilation — see [LICENSE](LICENSE). The underlying figures remain under the
-terms of the statistical office that published them; each row names its source.
+terms of the body that published them; each row names its source.
 
 Attribution: **Furrow, https://furrow.land, CC BY 4.0.**
 
 ## Citation
+
+For a figure that changed since edition 2026.2, name this repository and the date of the table.
 
 ```
 Furrow (2026). Furrow Farmland Price Index 2026.2: agricultural land prices in

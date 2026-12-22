@@ -1,38 +1,38 @@
 rank,country,eur_per_hectare,usd_per_acre,published_value,published_currency,published_unit,basis,year,source,fx_date
-1,Malta,268649,124591,268649.0,EUR,ha,"Arable land, purchase price",2023,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-2,Netherlands,96608,44804,96608.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-3,Portugal,76556,35504,76556.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-4,Belgium,68808,31911,68808.0,EUR,ha,Arable land — median of the published regions,2024,Belgian notaries,2026-09-18
-5,Japan,57699,26759,10440000.0,JPY,ha,Medium-grade paddy in purely agricultural districts,2024,全国農業会議所 (National Chamber of Agriculture) · farmland sale price survey,2026-09-18
-6,Ireland,50375,23362,50375.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-7,Luxembourg,48180,22344,48180.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-8,Austria,37600,17438,37600.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-9,Italy,35447,16439,35447.0,EUR,ha,"Arable land, purchase price",2020,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-10,Germany,29706,13777,29706.0,EUR,ha,"Agricultural land, purchase price",2021,Destatis · Kaufwerte landwirtschaftlicher Grundstücke 2021,2026-09-18
-11,Slovenia,28348,13147,28348.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-12,United Kingdom,23412,10858,23412.0,EUR,ha,"Arable land, purchase price",2018,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-13,Denmark,22468,10420,22468.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-14,Poland,16118,7475,16118.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-15,Czechia,14835,6880,14835.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-16,Greece,14312,6637,14312.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-17,United States,12981,6020,6020.0,USD,ac,"Cropland, national average",2026,USDA NASS Land Values 2026 Summary,2026-09-18
-18,Spain,12778,5926,12778.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-19,Sweden,10706,4965,10706.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-20,Serbia,9583,4444,9583.0,EUR,ha,"Agricultural land, purchase price",2025,Republički geodetski zavod · agricultural land market report 2025,2026-09-18
-21,Canada,9551,4430,6206.0,CAD,ac,Farm land AND BUILDINGS — median of the provinces,2025,"Statistics Canada · value per acre of farm land and buildings, July 2025 (table 32-10-0047)",2026-09-18
-22,Romania,8700,4035,8700.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-23,Bulgaria,8679,4025,8679.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-24,Finland,8670,4021,8670.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-25,New Zealand,7771,3604,15595.0,NZD,ha,Pastoral capital value EXCLUDING the homestead — median of the survey regions,2024–25,Beef + Lamb New Zealand Economic Service · Sheep and Beef Farm Survey,2026-09-18
-26,Estonia,7033,3262,7033.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-27,Australia,6534,3030,10516.0,AUD,ha,Median farmland sale price,2025,Bendigo Bank Agribusiness · 2026 Australian Farmland Values report,2026-09-18
-28,France,6400,2968,6400.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-29,Hungary,6041,2802,6041.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-30,Croatia,5965,2766,5965.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-31,Slovakia,5823,2701,5823.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-32,Lithuania,5590,2592,5590.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-33,Latvia,4825,2238,4825.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-09-18
-34,Brazil,3983,1847,23440.0,BRL,ha,Land market value,2025,INCRA · Atlas do Mercado de Terras 2025,2026-09-18
-35,Uruguay,3551,1647,4070.0,USD,ha,Mean price of completed sales,2025,"MGAP-DIEA · serie “Precio de la tierra”, compraventas",2026-09-18
-36,South Africa,822,381,15334.0,ZAR,ha,Registered agricultural land sales — median of the provinces,2025,Western Cape Department of Agriculture · provincial agricultural land sales,2026-09-18
-37,Namibia,89,41,1668.0,ZAR,ha,Commercial agricultural land registered,2023,Namibia Statistics Agency · Agricultural Land Price Index,2026-09-18
+1,Malta,268649,116220,268649.0,EUR,ha,"Arable land, purchase price",2023,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+2,Netherlands,96608,41793,96608.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+3,Portugal,76556,33119,76556.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+4,Belgium,68808,29767,68808.0,EUR,ha,Arable land — median of the published regions,2024,Belgian notaries,2026-12-22
+5,Japan,59651,25805,10310000.0,JPY,ha,Medium-grade paddy in purely agricultural districts,2025,全国農業会議所 (National Chamber of Agriculture) · farmland sale price survey,2026-12-22
+6,Ireland,50375,21793,50375.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+7,Luxembourg,48180,20843,48180.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+8,Austria,37600,16266,37600.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+9,Italy,35447,15335,35447.0,EUR,ha,"Arable land, purchase price",2020,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+10,Germany,35193,15225,35193.0,EUR,ha,"Agricultural land, purchase price",2025,Destatis · Kaufwerte landwirtschaftlicher Grundstücke 2025,2026-12-22
+11,Slovenia,28348,12264,28348.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+12,United Kingdom,23412,10128,23412.0,EUR,ha,"Arable land, purchase price",2018,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+13,Denmark,22468,9720,22468.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+14,Poland,16118,6973,16118.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+15,Czechia,14835,6418,14835.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+16,Greece,14312,6191,14312.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+17,United States,13916,6020,6020.0,USD,ac,"Cropland, national average",2026,USDA NASS Land Values 2026 Summary,2026-12-22
+18,Spain,12778,5528,12778.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+19,Sweden,10706,4632,10706.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+20,Canada,9994,4323,6206.0,CAD,ac,Farm land AND BUILDINGS — median of the provinces,2025,"Statistics Canada · value per acre of farm land and buildings, July 2025 (table 32-10-0047)",2026-12-22
+21,Serbia,9583,4146,9583.0,EUR,ha,"Agricultural land, purchase price",2025,Republički geodetski zavod · agricultural land market report 2025,2026-12-22
+22,Romania,8700,3764,8700.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+23,Bulgaria,8679,3755,8679.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+24,Finland,8670,3751,8670.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+25,New Zealand,7849,3395,15595.0,NZD,ha,Pastoral capital value EXCLUDING the homestead — median of the survey regions,2024–25,Beef + Lamb New Zealand Economic Service · Sheep and Beef Farm Survey,2026-12-22
+26,Estonia,7033,3043,7033.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+27,France,6400,2769,6400.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+28,Australia,6390,2764,10516.0,AUD,ha,Median farmland sale price,2025,Bendigo Bank Agribusiness · 2026 Australian Farmland Values report,2026-12-22
+29,Hungary,6041,2613,6041.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+30,Croatia,5965,2581,5965.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+31,Slovakia,5823,2519,5823.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+32,Lithuania,5590,2418,5590.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+33,Latvia,4825,2087,4825.0,EUR,ha,"Arable land, purchase price",2024,Eurostat · agricultural land prices (apri_lprc),2026-12-22
+34,Uruguay,3908,1691,4178.0,USD,ha,Mean price of completed sales,2025,"MGAP-DIEA · serie “Precio de la tierra”, compraventas",2026-12-22
+35,Brazil,3863,1671,23440.0,BRL,ha,Land market value,2025,INCRA · Atlas do Mercado de Terras 2025,2026-12-22
+36,South Africa,803,347,15334.0,ZAR,ha,Registered agricultural land sales — median of the provinces,2025,Western Cape Department of Agriculture · provincial agricultural land sales,2026-12-22
+37,Namibia,87,38,1668.0,ZAR,ha,Commercial agricultural land registered,2023,Namibia Statistics Agency · Agricultural Land Price Index,2026-12-22

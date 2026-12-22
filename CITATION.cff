@@ -6,9 +6,9 @@ authors:
   - name: "Furrow"
     website: "https://furrow.land"
 abstract: >-
-  Agricultural land prices in 37 countries, taken from each government's own published
-  statistics, converted to euros per hectare at European Central Bank reference rates, and
-  ranked. Each row carries the basis, the reference year and the source of its figure,
+  Agricultural land prices in 37 countries, taken from published statistics (a government's
+  own for 33 of them), converted to euros per hectare at European Central Bank reference
+  rates, and ranked. Each row carries the basis, the reference year and the source of its figure,
   because the figures are not strictly comparable and the compilation says so in the data
   rather than in a footnote.
 keywords:
