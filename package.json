@@ -1,0 +1,10 @@
+{
+  "name": "farmland-price-index",
+  "private": true,
+  "description": "What farmland costs in 37 countries, and a game made of it",
+  "scripts": {
+    "test": "node --test",
+    "build": "python tools/build.py",
+    "check": "python tools/build.py --check"
+  }
+}
