@@ -1,10 +1,15 @@
 # Farmland Price Index
 
 **What a hectare of agricultural land costs in 37 countries, from published statistics,
-converted to one currency and ranked.**
+converted to one currency and ranked. And a game made of it.**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22212365.svg)](https://doi.org/10.5281/zenodo.22212365)
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Tests](https://github.com/aborowczykk/farmland-price-index/actions/workflows/test.yml/badge.svg)](https://github.com/aborowczykk/farmland-price-index/actions/workflows/test.yml)
+
+[![Two countries side by side: Lithuania at $2,418 an acre, and Ireland with a question mark](play/countries.png)](https://furrow.land/acre-a-day#countries)
+
+**Play:** https://furrow.land/acre-a-day#countries · **What is new:** [CHANGELOG.md](CHANGELOG.md)
 
 Table of **22 December 2026** · 37 rows · UTF-8 CSV · CC BY 4.0 · archived as edition
 **2026.3**, see [what is new in it](#new-in-edition-20263)
@@ -13,8 +18,55 @@ Table of **22 December 2026** · 37 rows · UTF-8 CSV · CC BY 4.0 · archived a
 |---|---|
 | Data | [`data/farmland-price-index.csv`](data/farmland-price-index.csv) · [JSON](data/farmland-price-index.json) · [chart SVG](data/farmland-price-index.svg) |
 | Columns | [`data/data-dictionary.csv`](data/data-dictionary.csv) |
+| Game | [`play/`](play/), built from the table by [`tools/build.py`](tools/build.py), checked by [`tests/`](tests/) |
 | Full table, sources and notes | https://furrow.land/farmland-price-index |
 | Archived, citable | https://doi.org/10.5281/zenodo.22212365 |
+
+---
+
+## The game
+
+Is an acre dearer in Slovenia or in Ireland? A table of 37 rows answers that, but few people read a
+table for fun. *Acre a Day* asks the question first and shows the price afterwards.
+
+- **Countries.** Two countries side by side. You see the price of the first and say whether the second
+  is dearer or cheaper. All 37 rows of the table are in it, and each card says which year and which kind
+  of land its price is for. It goes on until you miss.
+- **Today.** Three fields that were really sold, seen from the air, with their soil, size and date. Slide
+  to a price: the closer, the more points. Stuck? Ask a neighbour what land close by sold for. You play
+  against Furrow's own estimate.
+- **More or less?** Two fields. Which one went for more?
+
+In English, French, Spanish and Polish, in dollars an acre, euros or złoty a hectare, on a phone or a
+computer. No account. Your results stay in your browser and nothing is sent anywhere.
+
+### Run it here
+
+```
+python -m http.server
+```
+
+Then open http://localhost:8000/play/. This copy holds the whole Countries round and a sample of fields:
+three to guess and 24 for "More or less?", all from Indiana's public sales disclosure forms. The daily
+fields and the way Furrow works out its estimate are on furrow.land and not in this repository.
+
+### How the table becomes the game
+
+`python tools/build.py` reads `data/farmland-price-index.json` and writes the 37 cards and the page. A new
+edition of the table changes the game with that one command. If the game and the table ever disagree, the
+tests fail.
+
+| File | What it does |
+|---|---|
+| [`play/rules.js`](play/rules.js) | the points, the round prices on the slider, and who meets whom |
+| [`play/acre.js`](play/acre.js) | the page: slider, photos, neighbours, the two endless rounds, sharing |
+| [`tools/world.py`](tools/world.py) | turns a row of the table into a card, and stops at a kind of land it has no words for |
+| [`tools/words.json`](tools/words.json) | every word of the game in four languages |
+| [`tools/mkshapes.py`](tools/mkshapes.py) | draws the country outlines from Natural Earth |
+| [`tests/`](tests/) | 19 tests, no packages needed: `node --test` |
+
+`rules.js`, `acre.js`, `acre.css` and `world.py` are the same files furrow.land runs. The `mkgame.py` named in
+their comments is the site's own page builder.
 
 ---
 
@@ -160,8 +212,12 @@ fixed while the concept DOI always resolves to the newest one.
 
 ## Licence
 
-CC BY 4.0 for this compilation — see [LICENSE](LICENSE). The underlying figures remain under the
-terms of the body that published them; each row names its source.
+CC BY 4.0 for this compilation, which is everything in `data/` — see [LICENSE](LICENSE). The underlying
+figures remain under the terms of the body that published them; each row names its source.
+
+The game (`play/`, `tools/`, `tests/`) is © Furrow and not under CC BY: read it, run it, and ask before you
+publish a copy. Photos, outlines and sample sales have their own sources, listed in
+[play/LICENSE.txt](play/LICENSE.txt).
 
 Attribution: **Furrow, https://furrow.land, CC BY 4.0.**
 
