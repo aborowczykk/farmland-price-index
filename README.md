@@ -33,7 +33,7 @@ table for fun. *Acre a Day* asks the question first and shows the price afterwar
   is dearer or cheaper. All 37 rows of the table are in it, and each card says which year and which kind
   of land its price is for. It goes on until you miss.
 - **Today.** Three fields that were really sold, seen from the air, with their soil, size and date. Slide
-  to a price: the closer, the more points. Stuck? Ask a neighbour what land close by sold for. You play
+  to a price: the closer, the more points. Stuck? Ask a neighbor what land close by sold for. You play
   against Furrow's own estimate.
 - **More or less?** Two fields. Which one went for more?
 
@@ -59,7 +59,7 @@ tests fail.
 | File | What it does |
 |---|---|
 | [`play/rules.js`](play/rules.js) | the points, the round prices on the slider, and who meets whom |
-| [`play/acre.js`](play/acre.js) | the page: slider, photos, neighbours, the two endless rounds, sharing |
+| [`play/acre.js`](play/acre.js) | the page: slider, photos, neighbors, the two endless rounds, sharing |
 | [`tools/world.py`](tools/world.py) | turns a row of the table into a card, and stops at a kind of land it has no words for |
 | [`tools/words.json`](tools/words.json) | every word of the game in four languages |
 | [`tools/mkshapes.py`](tools/mkshapes.py) | draws the country outlines from Natural Earth |
@@ -152,7 +152,7 @@ its database had no 2024 figure for Malta when it was checked on 29 November 202
 
 The other 34 published figures are the same. Every conversion uses the European Central Bank
 rates of 22 December 2026 instead of 28 August 2026. That moves the dollar column in almost every
-row and the euro column for countries that publish in another currency, so a few neighbours in the
+row and the euro column for countries that publish in another currency, so a few neighbors in the
 ranking swap places.
 
 ---

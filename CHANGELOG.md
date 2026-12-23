@@ -12,7 +12,7 @@ Until this week the project was a table and nothing else: a CSV, a JSON, a chart
 - **Countries.** The table itself as a round: two countries side by side, in which one does farmland
   cost more? All 37 are in it. Every card says which year and which kind of land its price is for.
 - **More or less?** Two fields, and you say which one went for more. It goes on until you miss.
-- **Ask a neighbour.** When you are stuck, see what land close by sold for. Each answer costs 5 points.
+- **Ask a neighbor.** When you are stuck, see what land close by sold for. Each answer costs 5 points.
 - **Someone to beat.** Furrow's estimate for the same field, worked out without the sale itself.
 - **Four languages, three units.** English, French, Spanish, Polish. Dollars an acre, euros or złoty a hectare.
 - **Share your day.** It copies your points and gives no price away.
@@ -24,7 +24,7 @@ Until this week the project was a table and nothing else: a CSV, a JSON, a chart
 - Germany and Japan show 2025 prices instead of 2021 and 2024, and Uruguay the whole of 2025. (These
   three figures were collected on 20 December, the day before the week began.)
 - Every conversion uses the exchange rates of 22 December instead of 18 September. Three pairs of
-  neighbours in the ranking swapped places: Canada and Serbia, France and Australia, Uruguay and Brazil.
+  neighbors in the ranking swapped places: Canada and Serbia, France and Australia, Uruguay and Brazil.
 
 ### Fixed
 
