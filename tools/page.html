@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- built by tools/build.py from tools/page.html, tools/words.json and tools/settings.json: change those, not this file -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acre a Day, the copy in the repository</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a5c33'/%3E%3Cg fill='none' stroke='%23f3edda' stroke-width='3'%3E%3Cpath d='M0 24a8 8 0 0 1 8 8M0 15a17 17 0 0 1 17 17M0 6a26 26 0 0 1 26 26'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="acre.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="https://furrow.land/acre-a-day">Furrow</a>
+<span class="langsw" id="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button><button type="button" data-l="pl">PL</button></span>
+</div></header>
+<main>
+<section class="ga" id="game"><div class="wrap">
+<div class="ga-h"><h1>Acre a Day</h1><p id="g-sub"></p>
+<span class="ga-u" id="g-unit" role="group" aria-label="Unit"><button type="button" data-u="a">$/acre</button><button type="button" data-u="h">€/ha</button><button type="button" data-u="z">zł/ha</button></span></div>
+<div class="ga-t" id="g-tabs" role="group"><button type="button" data-v="day" class="on"></button><button type="button" data-v="more"></button><button type="button" data-v="world"></button></div>
+<div class="ga-b" id="g-box"><div class="ga-l"><div class="pic" id="g-pic"></div><div class="soil" id="g-soil"></div></div>
+<div class="ga-r" id="g-side"><noscript><p>The game needs JavaScript switched on.</p></noscript></div></div>
+<script type="application/json" id="acre-data">{{DATA}}</script>
+<script>
+/* which language is on. On furrow.land the site's own translator says it, here this does */
+(function () {
+  var L = ["en", "fr", "es", "pl"], h = location.hash.slice(1), kept = null;
+  try { kept = localStorage.getItem("furrow.acre.lang"); } catch (x) {}
+  window.FU_I18N = { cur: L.indexOf(h) > -1 ? h : L.indexOf(kept) > -1 ? kept : "en" };
+  function paint() {
+    document.documentElement.lang = FU_I18N.cur;
+    [].forEach.call(document.querySelectorAll("#langsw button"), function (b) { var on = b.dataset.l === FU_I18N.cur; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("#langsw button"); if (!b) return;
+    FU_I18N.cur = b.dataset.l; paint();
+    try { localStorage.setItem("furrow.acre.lang", b.dataset.l); } catch (x) {}
+    document.dispatchEvent(new Event("fu-lang"));
+  });
+  paint();
+})();
+</script>
+<script src="rules.js"></script>
+<script src="acre.js"></script>
+</div></section>
+<section class="wrap about">
+<h2>What this copy holds</h2>
+<p><b>Countries</b> is the whole round: all {{COUNT}} rows of <a href="../data/farmland-price-index.csv">the table</a> of {{DATE}}. Every card says which year and which kind of land its price is for, and two countries less than 30% apart never meet.</p>
+<p><b>Three fields</b> and <b>More or less?</b> are samples: farmland sales from Indiana's public sales disclosure forms, seen from the air. On <a href="https://furrow.land/acre-a-day">furrow.land/acre-a-day</a> there are three new fields every day, from the United States, France and Poland.</p>
+<p>Nothing is sent anywhere. Your results stay in this browser.</p>
+<p class="fine">Photos: USGS. Country outlines: Natural Earth. County outlines: US Census Bureau. Prices are not an appraisal of any land.</p>
+</section>
+</main>
+</body>
+</html>
