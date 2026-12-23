@@ -23,8 +23,8 @@ Until this week the project was a table and nothing else: a CSV, a JSON, a chart
 
 - Germany and Japan show 2025 prices instead of 2021 and 2024, and Uruguay the whole of 2025. (These
   three figures were collected on 20 December, the day before the week began.)
-- Every conversion uses the exchange rates of 22 December instead of 28 August, so some neighbours in
-  the ranking swapped places.
+- Every conversion uses the exchange rates of 22 December instead of 18 September. Three pairs of
+  neighbours in the ranking swapped places: Canada and Serbia, France and Australia, Uruguay and Brazil.
 
 ### Fixed
 
