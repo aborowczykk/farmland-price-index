@@ -135,6 +135,108 @@
     b.setAttribute("aria-hidden", "true"); box.appendChild(b); box.appendChild(p);
   }
 
+  /* ---- the block: an outline comes out of its picture as high as the price, a layer of wood for every $1,000 an acre
+          (2,500 euros or 10,000 zloty a hectare come to much the same) ---- */
+  var LAYER = { a: 1000, h: 2500, z: 1e4 }, B = null;
+  function layers(v) { return v / LAYER[unit()]; }
+  function block(box, f) {
+    var c = el("canvas", "up"), s = box.querySelector(".of"), im = box.querySelector("img"), g = c.getContext("2d"), P = new Path2D(f.o), b = { h: 0, to: 0, v: 0, th: 5 }, busy = false, last = 0;
+    var R = f.o.split("M").slice(1).map(function (q) { return q.replace("Z", "").split("L").map(function (p) { return p.trim().split(" ").map(Number); }); });
+    c.setAttribute("aria-hidden", "true"); box.insertBefore(c, s.nextSibling);
+    if (im) im.addEventListener("load", function () { b.draw(); });
+    /* seen from above and a little from the front: what stands up moves straight up the picture, and only the walls that face the reader show */
+    b.draw = function () {
+      var m = s.getScreenCTM(), z = c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(z.width * d), h = Math.round(z.height * d), up = b.h * b.th, E = [], every = b.th >= 1.8 ? 1 : b.th >= .7 ? 5 : 10, k, X, Y, i;
+      if (!m || !w) return;
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); box.style.setProperty("--up", up.toFixed(1) + "px");
+      if (up < .5) return;
+      k = m.a; X = m.e - z.left; Y = m.f - z.top;
+      g.fillStyle = "rgba(3,12,6,.15)";
+      for (i = 1; i < 5; i++) { g.setTransform(d * k, 0, 0, d * k, d * (X + up * .14 * i), d * (Y + up * .02 * i)); g.fill(P, "evenodd"); }
+      R.forEach(function (q) {
+        var a = 0, o = q[q.length - 1];
+        q.forEach(function (p, j) { var n = q[(j + 1) % q.length]; a += p[0] * n[1] - n[0] * p[1]; });
+        q.forEach(function (p, j) {
+          var dx = p[0] - o[0], dy = p[1] - o[1], l = Math.sqrt(dx * dx + dy * dy);
+          if (l * k < 1.1 && j < q.length - 1) return;
+          if (l && (a > 0 ? dx < 0 : dx > 0) || (l && !dx)) E.push([X + k * o[0], Y + k * o[1], X + k * p[0], Y + k * p[1], (a > 0 ? dy : -dy) / l, Math.abs(dx) / l]);
+          o = p;
+        });
+      });
+      E.sort(function (p, q) { return p[1] + p[3] - q[1] - q[3]; });
+      g.setTransform(d, 0, 0, d, 0, 0); g.lineJoin = "round";
+      E.forEach(function (e) {
+        var t = .60 + .40 * Math.max(0, .9 * e[5] - .5 * e[4]);                 // the light comes from the left
+        g.beginPath(); g.moveTo(e[0], e[1]); g.lineTo(e[2], e[3]); g.lineTo(e[2], e[3] - up); g.lineTo(e[0], e[1] - up); g.closePath();
+        g.fillStyle = g.strokeStyle = "rgb(" + [236, 203, 150].map(function (n) { return Math.round(n * t); }) + ")"; g.lineWidth = .7; g.fill(); g.stroke();
+        g.beginPath(); for (i = every; i < b.h - .05; i += every) { g.moveTo(e[0], e[1] - i * b.th); g.lineTo(e[2], e[3] - i * b.th); }
+        g.strokeStyle = "rgba(96,56,20," + (.62 * t).toFixed(2) + ")"; g.lineWidth = Math.max(.6, Math.min(1.4, b.th * every * .2)); g.stroke();
+      });
+      g.setTransform(d * k, 0, 0, d * k, d * X, d * (Y - up)); g.save(); g.clip(P, "evenodd");
+      if (im && im.complete && im.naturalWidth) { g.drawImage(im, 0, 0, 1000, 750); g.fillStyle = "rgba(255,248,220,.12)"; g.fillRect(0, 0, 1000, 750); }
+      else { g.fillStyle = "#357c4e"; g.fillRect(-20, -20, 1100, 1100); g.rotate(.49); g.fillStyle = "#40905c"; for (i = -40; i < 60; i++) g.fillRect(-900, i * 30, 2800, 13); }
+      g.restore(); g.strokeStyle = "#ffd95a"; g.lineWidth = (box.offsetWidth < 200 ? 2 : 3) / k; g.lineJoin = "round"; g.stroke(P);
+    };
+    b.rise = function (n, now) {
+      b.to = n;
+      if (now || CALM) { b.h = n; b.v = 0; b.draw(); } else if (!busy) { busy = true; last = 0; requestAnimationFrame(go); }
+    };
+    function go(ts) {                                      // a spring, so that it lands with a little bounce
+      var dt = last ? Math.min(.034, (ts - last) / 1000) : .016, was = Math.floor(b.h), i;
+      last = ts; if (!c.isConnected) { busy = false; return; }
+      for (i = 0; i < 4; i++) { b.v += ((b.to - b.h) * 430 - b.v * 27) * dt / 4; b.h = Math.max(0, b.h + b.v * dt / 4); }
+      if (Math.abs(b.to - b.h) < .02 && Math.abs(b.v) < .15) { b.h = b.to; b.v = 0; busy = false; }
+      if (Math.floor(b.h) !== was) SND.layer(b.h);
+      b.draw(); if (busy) requestAnimationFrame(go);
+    }
+    return b;
+  }
+  /* how thick a layer is drawn, in pixels: the same for every block that stands beside another one */
+  function thick(box, most, room) { var h = box.clientHeight; return Math.min(h * .0145, h * room / Math.max(1, most)); }
+
+  /* ---- sounds, made here and not loaded: wood for the layers, a thud for the label, two notes for a right answer ---- */
+  var SND = (function () {
+    var A = null, out, noise, t0 = 0;
+    function ready() {
+      var C = window.AudioContext || window.webkitAudioContext, i, a;
+      if (S.q || !C) return false;
+      if (!A) {
+        try { A = new C(); } catch (e) { return false; }
+        out = A.createGain(); out.gain.value = .32; out.connect(A.destination);
+        noise = A.createBuffer(1, A.sampleRate * .3, A.sampleRate); a = noise.getChannelData(0); for (i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
+      }
+      if (A.state === "suspended") A.resume();
+      return A.state === "running";
+    }
+    function tone(f, at, len, v, to) {
+      var o = A.createOscillator(), g = A.createGain(), t = A.currentTime + at;
+      o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .002); g.gain.exponentialRampToValueAtTime(.0005, t + len);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .02);
+    }
+    function hiss(f, at, len, v) {
+      var n = A.createBufferSource(), q = A.createBiquadFilter(), g = A.createGain(), t = A.currentTime + at;
+      n.buffer = noise; q.type = "bandpass"; q.frequency.value = f; q.Q.value = .8;
+      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0005, t + len); n.connect(q); q.connect(g); g.connect(out); n.start(t, Math.random() * .1, len);
+    }
+    function wood(f, at, v) { tone(f, at, .07, v); tone(f * 2.76, at, .035, v * .4); hiss(f * 3, at, .02, v * .5); }
+    function bar(n, at, v) { var f = 440 * Math.pow(2, (n - 69) / 12); tone(f, at, .5, v); tone(f * 4, at, .12, v * .25); hiss(f * 4, at, .015, v * .2); }     // a marimba
+    return {
+      wake: ready,
+      layer: function (h) { if (!ready() || A.currentTime - t0 < .028) return; t0 = A.currentTime; wood(430 * Math.pow(2, Math.min(36, h) / 16), 0, .34); },
+      knock: function () { if (ready()) { wood(300, 0, .8); wood(280, .13, .7); } },
+      sold: function (pts) {
+        if (!ready()) return;
+        tone(150, 0, .24, 1, 46); hiss(900, 0, .07, .9); hiss(2600, .004, .03, .5);
+        (pts >= 95 ? [62, 66, 69, 74, 78] : pts >= 60 ? [62, 66, 69] : pts >= 35 ? [62, 64] : [57]).forEach(function (n, i) { bar(n, .16 + .075 * i, .5); });
+      },
+      yes: function (run) { var up = [0, 2, 4, 7, 9][run % 5] + (run > 4 ? 5 : 0); if (ready()) { bar(69 + up, 0, .5); bar(74 + up, .09, .55); } },
+      no: function () { if (ready()) { bar(57, 0, .6); bar(53, .14, .6); tone(110, .14, .25, .5, 60); } }
+    };
+  })();
+  function mute() { var b = $("g-snd"), on = !S.q; b.setAttribute("aria-label", t().snd); b.title = t().snd; b.setAttribute("aria-pressed", on ? "true" : "false"); b.classList.toggle("off", !on); }
+
   /* ---- today's three ---- */
   function open(n) {
     N = n; view = "day"; tabs();
@@ -148,10 +250,18 @@
     field(n, k).then(function (f) {
       if (N !== n || K !== k || view !== "day") return;
       F = f; pos = 500; moved = false; asked = 0; phase = "guess"; said = k ? "" : "hello";
-      stage(); picture($("g-pic"), f); ground(f); words(); label(el("img"));       // the label is fetched now, to be there in time
+      stage(); picture($("g-pic"), f); rising(f); ground(f); words(); label(el("img"));       // the label is fetched now, to be there in time
       if (top) { if ($("g-box").getBoundingClientRect().top < 0) $("g-box").scrollIntoView({ block: "start", behavior: CALM ? "auto" : "smooth" }); $("g-in").focus({ preventScroll: true }); }
     }).catch(function () { broken($("g-side"), next); });
   }
+  function rising(f) {
+    var box = $("g-pic"), u = unit(); B = block(box, f); box.classList.remove("out");
+    B.per = layers(typical(u)) > 40 ? 10 : 1;              // in the great vineyards a layer is $10,000
+    B.fit = function () { B.th = thick(box, tall(at(1000, unit())), .40); };
+    B.fit(); box.appendChild(el("span", "lay")); legend();
+  }
+  function tall(v) { return layers(v) / B.per; }
+  function legend() { var e = $("g-pic").querySelector(".lay"), u = unit(); if (e) e.textContent = fill(t().layer, { v: each(LAYER[u] * B.per, u) }); }
   function broken(box, fn) {
     box.textContent = ""; box.appendChild(el("p", "", t().err)); box.appendChild(btn("btn ghost", t().retry, fn));
   }
@@ -187,6 +297,7 @@
     $("g-vs").textContent = Math.abs(r) < .015 ? t().eq : fill(r > 0 ? t().up : t().dn, { p: pct(Math.abs(r)) });
     f.style.left = Math.min(50, c) + "%"; f.style.width = Math.abs(c - 50) + "%"; f.className = "fill" + (c > 50 ? " up" : "");
     $("g-in").setAttribute("aria-valuetext", each(v, u));
+    if (moved && B) { $("g-pic").classList.add("out"); B.rise(tall(v)); }
   }
   function score(n) { var e = $("g-pt"); e.className = "g-pt" + band(n); e.firstChild.textContent = n; }
   function words() {
@@ -223,7 +334,7 @@
   }
   function ask() {
     if (phase !== "guess" || asked >= F.k.length) return;
-    asked++; words();
+    asked++; words(); SND.knock();
     var e = $("g-pt"); e.classList.remove("hop"); void e.offsetWidth; e.classList.add("hop"); near($("g-go"));
   }
   function mark(cls, p, label) {
@@ -252,7 +363,7 @@
     function step(ts) {
       if (t0 === null) t0 = ts;
       var k = ms ? Math.min(1, (ts - t0) / ms) : 1, e = 1 - Math.pow(1 - k, 3), at_ = from + (to - from) * e, w = k < 1 ? at(at_, u) : p;
-      mark("sold", at_, x.sold); $("g-v").textContent = money(k < 1 ? nice(w) : price(F, u), u); score(Math.max(0, points(v, w) - COST * asked));
+      mark("sold", at_, x.sold); $("g-v").textContent = money(k < 1 ? nice(w) : price(F, u), u); score(Math.max(0, points(v, w) - COST * asked)); if (B) B.rise(tall(w));
       if (k < 1) requestAnimationFrame(step); else sold(base);
     }
     requestAnimationFrame(step);
@@ -261,7 +372,7 @@
   function label(im) { var l = lang(); im.className = "stamp " + l; im.alt = t().stamp; im.src = IMG + "sold-" + l + ".webp"; return im; }
   function sold(base) {
     var s = label(el("img")), b = $("g-pic"), i, c, a;
-    phase = "result"; s.classList.add("in"); b.appendChild(s);
+    phase = "result"; s.classList.add("in"); b.appendChild(s); SND.sold(base);
     try { if (navigator.vibrate) navigator.vibrate(18); } catch (x) {}
     if (base >= 95 && !CALM && s.animate) for (i = 0; i < 34; i++) {
       c = el("i", "bit"); c.style.background = ["#ffd95a", "#f3edda", "#8cc080", "#e2a23a"][i % 4]; b.appendChild(c); a = Math.random() * 6.283;
@@ -276,6 +387,7 @@
     var s = $("g-say"), a = $("g-acts"), base = points(r, 1), w = Math.round(100 * Math.abs(r - 1)), z = Math.round(100 * Math.abs(F.q / F.p - 1)), l, c, i;
     $("g-q").textContent = x.was[form(u)]; $("g-v").textContent = money(price(F, u), u); $("g-v").className = "";
     $("g-vs").textContent = fill(!w ? x.hit : r > 1 ? x.hi : x.lo, { v: money(v, u), p: pct(w / 100) });
+    if (B) B.rise(tall(p));
     score(g[3]); dots(g[2]); $("g-typ").hidden = true; $("g-sl").classList.add("done");
     var py = where(conv(g[0], g[1], u), u), pf = where(q, u), m = mark("fu", pf, x.fu);
     mark("sold", where(p, u), x.sold); mark("you", py, x.you);
@@ -306,7 +418,7 @@
     }).catch(function () { $("g-side").hidden = false; broken($("g-side"), summary); });
   }
   function report() {
-    var x = t(), u = unit(), g = done(N), box = $("g-sum") || $("g-box").appendChild(el("div", "g-sum")), l = el("div"), r = el("ol", "g-list"), e, c, best = 0;
+    var x = t(), u = unit(), g = done(N), box = $("g-sum") || $("g-box").appendChild(el("div", "g-sum")), l = el("div"), r = el("ol", "g-list"), e, c, best = 0, three = [];
     var own = F.reduce(function (a, f) { return a + points(f.q, f.p); }, 0);
     box.id = "g-sum"; box.textContent = "";
     e = el("p", "g-tot", String(total(N))); e.appendChild(el("span", "", x.of)); l.appendChild(e);
@@ -319,13 +431,14 @@
     if (older()) { if (N !== T) l.appendChild(document.createTextNode(" \u00a0 ")); l.appendChild(btn("lk", x.old, function () { top = true; open(older()); })); }
     F.forEach(function (f, k) {
       var li = el("li"), pic = el("div", "pic"), p = el("p"), a = el("a", "", fill(x.lnk, { n: pick(f.u[1]) })), m = el("div", "n" + band(g[k][3]), String(g[k][3]));
-      picture(pic, f, true); li.appendChild(pic);
+      picture(pic, f, true); li.appendChild(pic); three.push([pic, block(pic, f), layers(conv(f.p, NAT[f.c], u))]);
       p.appendChild(el("b", "", pick(f.n))); p.appendChild(document.createTextNode(fill(x.row, { a: each(price(f, u), u), b: money(g[k][1] === u ? g[k][0] : shown(g[k][0], g[k][1], u), u) }) + " "));
       if (g[k][4]) p.appendChild(el("span", "won", x.won));
       a.href = SITE + f.u[0]; p.appendChild(a); li.appendChild(p);
       li.appendChild(m); r.appendChild(li);
     });
     box.appendChild(l); box.appendChild(r);
+    three.forEach(function (q, k) { q[1].th = thick(q[0], Math.max(three[0][2], three[1][2], three[2][2]), .26); setTimeout(function () { q[1].rise(q[2]); }, CALM ? 0 : 250 + 220 * k); });
   }
   function share() {
     var x = t(), l = lang(), g = done(N), b = $("g-share");
@@ -368,6 +481,13 @@
     s.appendChild(el("h2", "", G.A.eur ? x.cq : x.mq)); b = el("div", "bt");
     b.appendChild(btn("btn primary", "▲ " + x.m1, function () { call(true); })); b.appendChild(btn("btn ghost", "▼ " + x.m0, function () { call(false); }));
     s.appendChild(b); s.appendChild(count()); m.appendChild(g); m.appendChild(s);
+    G.up2 = [G.A, G.B].map(function (f, i) { return block(g.children[i], f); }); scale(0); G.up2[0].rise(layers(tagged(G.A, u)), G.run > 0);
+  }
+  /* both blocks in one scale. k: how far the second price is known, 0 to 1, so that the scale never gives it away */
+  function scale(k) {
+    var p = $("g-more").querySelector(".pic"), u = unit(), room = G.A.eur ? .27 : .19, a = layers(tagged(G.A, u)), b = Math.max(a, layers(tagged(G.B, u))), x0 = thick(p, a, room), x1 = thick(p, b, room);
+    x0 += (x1 - x0) * k; if (G.up2[0].th === x0) return;
+    G.up2.forEach(function (q) { q.th = x0; q.draw(); });
   }
   function count() { var p = el("p", "cnt"), x = t(), n = S[G.b]; p.appendChild(el("b", "", fill(x.run, { n: G.run }))); if (n) p.appendChild(document.createTextNode(" · " + fill(x.best, { n: n }))); return p; }
   function call(up) {
@@ -382,8 +502,9 @@
       if (t0 === null) t0 = ts;
       var k = ms ? Math.min(1, (ts - t0) / ms) : 1, e = 1 - Math.pow(1 - k, 3);
       y.firstChild.nodeValue = money(k < 1 ? nice(a * Math.pow(b / a, e)) : b, u);
+      scale(e); g.up2[1].rise(layers(k < 1 ? a * Math.pow(b / a, e) : b));
       if (k < 1) { requestAnimationFrame(step); return; }
-      y.classList.add(g.ok ? "ok" : "ko");
+      y.classList.add(g.ok ? "ok" : "ko"); if (g.ok) SND.yes(g.run); else SND.no();
       if (!g.ok) { over(up); return; }
       s.firstChild.textContent = x.yes[g.run % x.yes.length]; s.replaceChild(count(), s.lastChild);
       setTimeout(function () { if (!here()) return; g.A = g.B; g.B = other(g.A); duel(true); }, CALM ? 900 : 1050);
@@ -403,12 +524,12 @@
   function tabs() { [].forEach.call($("g-tabs").children, function (b, i) { var on = b.dataset.v === view; b.textContent = t().tabs[i]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
   function units() { var u = unit(); $("g-unit").setAttribute("aria-label", t().unit); [].forEach.call($("g-unit").children, function (b) { var on = b.dataset.u === u; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
   function redraw() {                                    // the language or the unit changed
-    $("g-sub").textContent = t().sub; tabs(); units();
+    $("g-sub").textContent = t().sub; tabs(); units(); mute();
     if (view !== "day") {
       if (!G.B || G.turn === "run") return;
-      if (G.turn === "over") { [].forEach.call($("g-more").querySelectorAll(".pic"), function (p, i) { var f = i ? G.B : G.A, y = p.querySelector(".tag"); caption(p, f); y.firstChild.nodeValue = money(tagged(f, unit()), unit()); y.lastChild.textContent = t().per[form(unit())]; }); over(G.up); } else duel();
+      if (G.turn === "over") { scale(1); G.up2[0].rise(layers(tagged(G.A, unit())), true); G.up2[1].rise(layers(tagged(G.B, unit())), true); [].forEach.call($("g-more").querySelectorAll(".pic"), function (p, i) { var f = i ? G.B : G.A, y = p.querySelector(".tag"); caption(p, f); y.firstChild.nodeValue = money(tagged(f, unit()), unit()); y.lastChild.textContent = t().per[form(unit())]; }); over(G.up); } else duel();
     } else if (phase === "sum") report();
-    else if (phase === "guess" || phase === "result") { caption($("g-pic"), F); ground(F); words(); label($("g-pic").querySelector(".stamp") || el("img")); }
+    else if (phase === "guess" || phase === "result") { caption($("g-pic"), F); if (B) B.fit(); legend(); ground(F); words(); label($("g-pic").querySelector(".stamp") || el("img")); }
   }
   $("g-tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.dataset.v === view) return; if (b.dataset.v === "day") open(N); else more(b.dataset.v); });
   $("g-unit").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || (view === "day" ? phase === "run" : G.turn === "run")) return; S.u = b.dataset.u; save(); redraw(); });
@@ -416,7 +537,17 @@
     if (view === "day" || G.turn !== "ask" || (e.key !== "ArrowUp" && e.key !== "ArrowDown") || e.target.closest("input,select,textarea")) return;
     e.preventDefault(); call(e.key === "ArrowUp");
   });
-  document.addEventListener("fu-lang", redraw); window.addEventListener("resize", fit);
+  document.addEventListener("fu-lang", redraw);
+  window.addEventListener("resize", function () {
+    fit(); if (B && B.fit && view === "day" && phase !== "sum") { B.fit(); B.draw(); }
+    if (view !== "day" && G && G.up2) { scale(G.turn === "ask" ? 0 : 1); G.up2.forEach(function (q) { q.draw(); }); }
+  });
+  (function () {                                         // the button for the sound, beside the units
+    var b = btn("ga-s", "", function () { S.q = S.q ? 0 : 1; save(); mute(); if (!S.q) SND.yes(1); }); b.id = "g-snd";
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.7 7.7 0 0 1 0 10.8"/><path class="z" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>';
+    $("g-unit").parentNode.insertBefore(b, $("g-unit"));
+    ["pointerdown", "pointerup", "click", "keydown"].forEach(function (e) { document.addEventListener(e, function () { SND.wake(); }, { passive: true }); });
+  })();
   if ($("langsw")) $("langsw").addEventListener("click", function () { POLISH = false; });
   setInterval(function () {                              // midnight: new fields for whoever is between two days
     var n = today(); if (n === T) return;

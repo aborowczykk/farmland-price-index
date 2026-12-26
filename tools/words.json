@@ -104,6 +104,8 @@
     "No, farmland costs more there."
    ],
    "all": "All the prices in one table",
+   "layer": "One layer = {v}",
+   "snd": "Sound",
    "over": "{n} in a row.",
    "rec": "Your best yet.",
    "again": "Go again",
@@ -233,6 +235,8 @@
     "Non, la terre y est plus chère."
    ],
    "all": "Tous les prix dans un tableau",
+   "layer": "Une couche = {v}",
+   "snd": "Son",
    "over": "{n} à la suite.",
    "rec": "Votre record.",
    "again": "Rejouer",
@@ -362,6 +366,8 @@
     "No, allí la tierra es más cara."
    ],
    "all": "Todos los precios en una tabla",
+   "layer": "Una capa = {v}",
+   "snd": "Sonido",
    "over": "{n} seguidas.",
    "rec": "Tu mejor racha.",
    "again": "Otra vez",
@@ -491,6 +497,8 @@
     "Nie, tam ziemia jest droższa."
    ],
    "all": "Wszystkie ceny w jednej tabeli",
+   "layer": "Jedna warstwa = {v}",
+   "snd": "Dźwięk",
    "over": "{n} z rzędu.",
    "rec": "To Twój rekord.",
    "again": "Jeszcze raz",
