@@ -7,7 +7,7 @@ converted to one currency and ranked. And a game made of it.**
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Tests](https://github.com/aborowczykk/farmland-price-index/actions/workflows/test.yml/badge.svg)](https://github.com/aborowczykk/farmland-price-index/actions/workflows/test.yml)
 
-[![Two countries side by side: Lithuania at $2,418 an acre, and Ireland with a question mark](play/countries.png)](https://furrow.land/acre-a-day#countries)
+[![Two countries side by side, each a block of wood as high as its price: Lithuania at $2,418 an acre is flat, Ireland at $21,793 is tall](play/countries.png)](https://furrow.land/acre-a-day#countries)
 
 **Play:** https://furrow.land/acre-a-day#countries · **What is new:** [CHANGELOG.md](CHANGELOG.md)
 
@@ -36,6 +36,11 @@ table for fun. *Acre a Day* asks the question first and shows the price afterwar
   to a price: the closer, the more points. Stuck? Ask a neighbor what land close by sold for. You play
   against Furrow's own estimate.
 - **More or less?** Two fields. Which one went for more?
+- **Prices you can see.** A field rises out of its photo while you slide, one layer of wood for every $1,000
+  an acre. Where two prices meet, both blocks stand in one scale. There are sounds too, with a button to
+  switch them off.
+
+![Sliding to a price: the field rises out of its photo, then the red SOLD label lands](play/slide.gif)
 
 In English, French, Spanish and Polish, in dollars an acre, euros or złoty a hectare, on a phone or a
 computer. No account. Your results stay in your browser and nothing is sent anywhere.
@@ -59,7 +64,7 @@ tests fail.
 | File | What it does |
 |---|---|
 | [`play/rules.js`](play/rules.js) | the points, the round prices on the slider, and who meets whom |
-| [`play/acre.js`](play/acre.js) | the page: slider, photos, neighbors, the two endless rounds, sharing |
+| [`play/acre.js`](play/acre.js) | the page: slider, photos, blocks, sounds, neighbors, the two endless rounds, sharing |
 | [`tools/world.py`](tools/world.py) | turns a row of the table into a card, and stops at a kind of land it has no words for |
 | [`tools/words.json`](tools/words.json) | every word of the game in four languages |
 | [`tools/mkshapes.py`](tools/mkshapes.py) | draws the country outlines from Natural Earth |

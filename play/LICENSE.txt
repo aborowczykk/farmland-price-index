@@ -5,7 +5,7 @@ The game "Acre a Day": everything in play/, tools/ and tests/
 You may read this code, run it and learn from it. Ask before you publish a copy or a changed version of it.
 
 Not Furrow's, and not covered by the lines above:
-- aerial photos in play/img/: US Geological Survey, public domain
+- aerial photos in play/img/ and in play/slide.gif: US Geological Survey, public domain
 - country outlines and names in tools/shapes.json: Natural Earth, public domain
 - county outlines in play/img/in.svg: US Census Bureau, public domain
 - the sales in play/data/1-1.json to 1-3.json and more.json: Indiana's public sales disclosure forms

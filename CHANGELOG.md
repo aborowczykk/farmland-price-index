@@ -12,6 +12,9 @@ Until this week the project was a table and nothing else: a CSV, a JSON, a chart
 - **Countries.** The table itself as a round: two countries side by side, in which one does farmland
   cost more? All 37 are in it. Every card says which year and which kind of land its price is for.
 - **More or less?** Two fields, and you say which one went for more. It goes on until you miss.
+- **Prices you can see.** Slide, and the field rises out of its photo: one layer of wood for every $1,000 an
+  acre. In the other two rounds both prices stand side by side in one scale.
+- **Sounds.** A click of wood for every layer, a thud when the field is sold. One button switches them off.
 - **Ask a neighbor.** When you are stuck, see what land close by sold for. Each answer costs 5 points.
 - **Someone to beat.** Furrow's estimate for the same field, worked out without the sale itself.
 - **Four languages, three units.** English, French, Spanish, Polish. Dollars an acre, euros or złoty a hectare.
@@ -34,7 +37,8 @@ Until this week the project was a table and nothing else: a CSV, a JSON, a chart
 ### Good to know
 
 - The game was written on 22 and 23 December and has been live on furrow.land since 23 December, 12:35
-  Polish time. The first commit with its code here is later than that.
+  Polish time. The first commit with its code here is later than that. The blocks and the sounds came on
+  26 December.
 - The daily fields come from the United States (Indiana and New Jersey), France and Poland, because
   those registers can be used. More countries need more open registers.
 - The table compares unlike things: kinds of land and years differ from country to country. That is why
